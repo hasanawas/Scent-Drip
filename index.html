@@ -34,15 +34,25 @@
 
   <section class="hero">
     <div class="hero-mist" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wrap hero-inner">
       <div class="hero-mark">
-        <img src="images/logo-mark.png" alt="Scent Drip" />
+        <span class="hero-ring" aria-hidden="true"></span>
+        <span class="hero-logo" role="img" aria-label="Scent Drip"></span>
         <span class="drip" aria-hidden="true"></span>
       </div>
       <p class="eyebrow">Authentic fragrances · Hand-picked</p>
       <h1><span class="line"><span>Fragrances that</span></span><span class="line"><span><em>linger</em></span></span></h1>
       <p class="lede">A small, curated collection of perfumes we love, delivered to your door.</p>
-      <a class="btn light" href="#collection">Shop the collection</a>
+      <div class="hero-ctas">
+        <a class="btn gold" href="#collection">Shop the collection</a>
+        <button class="btn ghost" type="button" data-open-chat>Find my scent</button>
+      </div>
+      <ul class="hero-trust">
+        <li>100% authentic</li>
+        <li>Cash on delivery</li>
+        <li>Delivered to your door</li>
+      </ul>
     </div>
     <a class="scroll-cue" href="#collection" aria-label="Scroll to the collection"><span></span></a>
   </section>
@@ -52,6 +62,48 @@
       <span>100% authentic <i>✦</i> Hand-picked fragrances <i>✦</i> Cash on delivery <i>✦</i> Delivered to your door <i>✦</i> New drops on Instagram <i>✦</i> </span><span>100% authentic <i>✦</i> Hand-picked fragrances <i>✦</i> Cash on delivery <i>✦</i> Delivered to your door <i>✦</i> New drops on Instagram <i>✦</i> </span>
     </div>
   </div>
+
+
+  <section class="perks" aria-labelledby="perks-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Scent Drip promise</p>
+        <h2 id="perks-title">Why Scent Drip</h2>
+      </div>
+      <div class="perk-grid">
+        <div class="perk reveal" style="--d:0s">
+          <span class="perk-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span>
+          <h3>100% authentic</h3>
+          <p>Genuine perfumes only, each one hand-picked by us.</p>
+        </div>
+        <div class="perk reveal" style="--d:.08s">
+          <span class="perk-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
+          <h3>Cash on delivery</h3>
+          <p>Pay in cash when your perfume arrives. No card needed.</p>
+        </div>
+        <div class="perk reveal" style="--d:.16s">
+          <span class="perk-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+          <h3>Delivered to you</h3>
+          <p>Order online. We call to confirm, then deliver to your door.</p>
+        </div>
+        <div class="perk reveal" style="--d:.24s">
+          <span class="perk-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
+          <h3>Find your scent</h3>
+          <p>Tell SD the notes you love and get a perfect match.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="arrivals hidden" id="arrivals" aria-labelledby="arrivals-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Just landed</p>
+        <h2 id="arrivals-title">New Arrivals</h2>
+      </div>
+      <div class="rail" id="arrivals-rail"></div>
+    </div>
+  </section>
 
   <main class="wrap" id="main">
     <div class="section-head reveal" id="collection">
@@ -95,6 +147,17 @@
     </section>
   </main>
 
+  <section class="sd-banner">
+    <div class="wrap reveal">
+      <div class="sd-banner-copy">
+        <p class="eyebrow">Not sure what to choose?</p>
+        <h2>Let <em>SD</em> find your signature scent</h2>
+        <p>Pick the top, heart and base notes you love. SD matches you with perfumes from our shop and beyond.</p>
+      </div>
+      <button class="btn gold" type="button" data-open-chat>Talk with SD</button>
+    </div>
+  </section>
+
   <section class="instagram">
     <div class="wrap reveal">
       <img src="images/logo-mark.png" alt="" class="instagram-mark" />
@@ -129,20 +192,29 @@
       <h2 id="drawer-title">Your bag</h2>
       <button class="icon-btn" id="close-drawer" aria-label="Close">✕</button>
     </div>
+    <ol class="drawer-steps" id="drawer-steps" aria-label="Checkout steps">
+      <li data-step="cart"><span>1</span>Bag</li>
+      <li data-step="checkout"><span>2</span>Details</li>
+      <li data-step="success"><span>3</span>Done</li>
+    </ol>
 
     <!-- Step 1: cart -->
     <div id="cart-view" class="drawer-body"></div>
     <div id="cart-foot" class="drawer-foot">
       <div class="total-row"><span>Total</span><span id="cart-total">—</span></div>
-      <button class="btn block" id="to-checkout">Checkout</button>
+      <button class="btn gold block" id="to-checkout">Checkout</button>
+      <p class="drawer-assure">Cash on delivery available · We call to confirm every order</p>
     </div>
 
     <!-- Step 2: checkout -->
     <form id="checkout-form" class="drawer-body form hidden" novalidate>
       <button type="button" class="link-btn" id="back-to-cart">← Back to bag</button>
+      <div class="checkout-summary" id="checkout-summary"></div>
+      <p class="form-section">Your details</p>
       <label>Full name *<input class="input" name="name" required maxlength="100" autocomplete="name" /></label>
       <label>Phone number *<input class="input" name="phone" required maxlength="30" type="tel" autocomplete="tel" /></label>
       <label>Email <span class="hint">(optional)</span><input class="input" name="email" type="email" maxlength="200" autocomplete="email" /></label>
+      <p class="form-section">Delivery</p>
       <label>Delivery address *<textarea class="input" name="address" rows="3" required maxlength="500" autocomplete="street-address"></textarea></label>
       <label>Note for us <span class="hint">(optional)</span><textarea class="input" name="notes" rows="2" maxlength="500"></textarea></label>
       <fieldset class="pay-options" id="pay-options">
@@ -150,7 +222,8 @@
       </fieldset>
       <p class="test-note hidden" id="test-note">🧪 <strong>Test mode:</strong> pay with card <code>4242 4242 4242 4242</code>, any future date, any CVC. No real money moves.</p>
       <div class="total-row"><span>Total to pay</span><span id="checkout-total">—</span></div>
-      <button class="btn block" type="submit" id="place-order">Place order</button>
+      <button class="btn gold block" type="submit" id="place-order">Place order</button>
+      <p class="drawer-assure">Your details are only used to deliver your order</p>
     </form>
 
     <!-- Step 3: done -->

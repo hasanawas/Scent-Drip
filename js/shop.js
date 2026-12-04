@@ -100,6 +100,7 @@
     renderChips();
     renderBrands();
     setupPriceRange();
+    renderArrivals();
     renderGrid();
   }
 
@@ -117,10 +118,51 @@
       : `<img class="placeholder" src="images/logo-mark-dark.png" alt="" />`;
   }
 
+  const NEW_DAYS = 21; // perfumes added in the last 3 weeks get a "New" badge
+  const isNew = (p) => p.created_at && Date.now() - new Date(p.created_at).getTime() < NEW_DAYS * 864e5;
+
   function stockBadge(p) {
-    if (p.stock <= 0) return `<span class="badge">Sold out</span>`;
-    if (p.stock <= 3) return `<span class="badge low">Only ${p.stock} left</span>`;
-    return "";
+    const badges = [];
+    if (p.stock <= 0) badges.push(`<span class="badge">Sold out</span>`);
+    else {
+      if (isNew(p)) badges.push(`<span class="badge new">New</span>`);
+      if (p.stock <= 3) badges.push(`<span class="badge low">Only ${p.stock} left</span>`);
+    }
+    return badges.length ? `<div class="badges">${badges.join("")}</div>` : "";
+  }
+
+  // A short taste of the notes, e.g. "Bergamot · Rose · Vanilla"
+  function notesTeaser(p) {
+    const pick = [(p.top_notes || [])[0], (p.middle_notes || [])[0], (p.base_notes || [])[0]].filter(Boolean);
+    return pick.length ? `<div class="card-notes">${pick.map(esc).join(" · ")}</div>` : "";
+  }
+
+  function cardHtml(p, i) {
+    const meta = [p.size_ml ? p.size_ml + " ml" : "", p.category].filter(Boolean).map(esc).join(" · ");
+    return `
+      <article class="card reveal" style="--d: ${(i % 4) * 0.08}s" data-id="${p.id}">
+        <div class="card-img">${imageHtml(p)}${stockBadge(p)}<span class="card-view">Quick view</span></div>
+        <div class="card-body">
+          ${p.brand ? `<div class="card-brand">${esc(p.brand)}</div>` : ""}
+          <h3 class="card-name">${esc(p.name)}</h3>
+          ${meta ? `<div class="card-meta">${meta}</div>` : ""}
+          ${notesTeaser(p)}
+          <div class="card-foot">
+            <span class="price">${money(p.selling_price)}</span>
+            <button class="btn small" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${p.stock <= 0 ? "Sold out" : "Add to bag"}</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  // "New Arrivals" strip: the newest perfumes, shown once the shop has a few.
+  function renderArrivals() {
+    const fresh = perfumes.filter((p) => p.stock > 0).slice(0, 6);
+    const show = perfumes.length >= 4 && fresh.length >= 3;
+    $("arrivals").classList.toggle("hidden", !show);
+    if (!show) return;
+    $("arrivals-rail").innerHTML = fresh.map(cardHtml).join("");
+    observeReveal($("arrivals"));
   }
 
   function renderBrands() {
@@ -249,23 +291,7 @@
       return;
     }
 
-    $("grid").innerHTML = list
-      .map(
-        (p, i) => `
-      <article class="card reveal" style="--d: ${(i % 4) * 0.08}s" data-id="${p.id}">
-        <div class="card-img">${imageHtml(p)}${stockBadge(p)}</div>
-        <div class="card-body">
-          ${p.brand ? `<div class="card-brand">${esc(p.brand)}</div>` : ""}
-          <h3 class="card-name">${esc(p.name)}</h3>
-          <div class="card-meta">${[p.size_ml ? p.size_ml + " ml" : "", p.category].filter(Boolean).map(esc).join(" · ")}</div>
-          <div class="card-foot">
-            <span class="price">${money(p.selling_price)}</span>
-            <button class="btn small" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${p.stock <= 0 ? "Sold out" : "Add to bag"}</button>
-          </div>
-        </div>
-      </article>`
-      )
-      .join("");
+    $("grid").innerHTML = list.map(cardHtml).join("");
     observeReveal($("grid"));
   }
 
@@ -289,7 +315,7 @@
           <p class="price">${money(p.selling_price)}</p>
           ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
           ${notesHtml(p)}
-          <button class="btn neon block" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>
+          <button class="btn gold block" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>
             ${p.stock <= 0 ? "Sold out" : "Add to bag"}
           </button>
         </div>
@@ -335,8 +361,16 @@
     const lines = cartLines();
     $("cart-total").textContent = money(cartTotal());
     $("to-checkout").disabled = lines.length === 0;
+    const count = lines.reduce((n, l) => n + l.qty, 0);
+    $("drawer-title").textContent = count ? `Your bag (${count})` : "Your bag";
     if (!lines.length) {
-      $("cart-view").innerHTML = `<p class="empty">Your bag is empty.</p>`;
+      $("cart-view").innerHTML = `
+        <div class="cart-empty">
+          <img src="images/logo-mark-dark.png" alt="" />
+          <p>Your bag is empty</p>
+          <span>Find a fragrance you'll love.</span>
+          <a class="btn gold small" href="#collection" data-close>Browse the collection</a>
+        </div>`;
       return;
     }
     $("cart-view").innerHTML = lines
@@ -366,14 +400,25 @@
     $("checkout-form").classList.toggle("hidden", step !== "checkout");
     $("success-view").classList.toggle("hidden", step !== "success");
     $("drawer-title").textContent = { cart: "Your bag", checkout: "Checkout", success: "Thank you" }[step];
+    const order = ["cart", "checkout", "success"];
+    $("drawer-steps").querySelectorAll("li").forEach((li) => {
+      const d = order.indexOf(li.dataset.step) - order.indexOf(step);
+      li.classList.toggle("done", d < 0);
+      li.classList.toggle("current", d === 0);
+    });
     if (step === "cart") renderCart();
-    if (step === "checkout") $("checkout-total").textContent = money(cartTotal());
+    if (step === "checkout") {
+      $("checkout-total").textContent = money(cartTotal());
+      $("checkout-summary").innerHTML = cartLines()
+        .map(({ p, qty }) => `<div><span>${esc(p.name)} <small>× ${qty}</small></span><span>${money(p.selling_price * qty)}</span></div>`)
+        .join("");
+    }
   }
 
   // ---------- Checkout ----------
   const PAYMENT_OPTIONS = {
-    cod: { icon: "💵", title: "Cash on delivery", sub: "Pay when your perfume arrives" },
-    card: { icon: "💳", title: "Pay by card", sub: "Secure checkout by Stripe" },
+    cod: { icon: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>', title: "Cash on delivery", sub: "Pay when your perfume arrives" },
+    card: { icon: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>', title: "Pay by card", sub: "Secure checkout by Stripe" },
   };
   const paymentMethods = (cfg.PAYMENT_METHODS || ["cod"]).filter((m) => PAYMENT_OPTIONS[m]);
 
@@ -385,7 +430,8 @@
           (m, i) => `
         <label class="pay-option">
           <input type="radio" name="payment" value="${m}" ${i === 0 ? "checked" : ""} />
-          <span><strong>${PAYMENT_OPTIONS[m].icon} ${PAYMENT_OPTIONS[m].title}</strong><small>${PAYMENT_OPTIONS[m].sub}</small></span>
+          <i class="pay-icon">${PAYMENT_OPTIONS[m].icon}</i>
+          <span><strong>${PAYMENT_OPTIONS[m].title}</strong><small>${PAYMENT_OPTIONS[m].sub}</small></span>
         </label>`
         )
         .join("")
@@ -406,7 +452,7 @@
     saveCart();
     $("success-view").innerHTML = `
       <div class="success">
-        <img class="success-mark" src="images/logo-mark-dark.png" alt="" />
+        <svg class="success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>
         <h2>Order #${esc(orderId)} confirmed</h2>
         ${html}
         <p class="track-hint">You can check your order anytime with order number <strong>#${esc(orderId)}</strong> and your phone number.</p>
