@@ -229,6 +229,9 @@
 
   // ---------- Events ----------
   $("sd-chat-open").addEventListener("click", open);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-chat]")) open();
+  });
   $("sd-chat-close").addEventListener("click", close);
   document.addEventListener("keydown", (e) => e.key === "Escape" && !$("sd-chat").classList.contains("hidden") && close());
 
